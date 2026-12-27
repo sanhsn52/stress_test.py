@@ -1,0 +1,17 @@
+python stress_test.py
+ name: stress-test
+on: [push, pull_request, workflow_dispatch]
+jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy matplotlib
+      - run: python stress_test.py --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stress-test-results
+          path: results/
